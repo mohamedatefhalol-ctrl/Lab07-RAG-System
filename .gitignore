@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+db_advanced/
+db_advanced_backup/
+db_simple/
+*.zipMLOps Lab 6.pdf
+
+MLOps Lab 6.pdf

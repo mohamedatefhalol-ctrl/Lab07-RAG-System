@@ -2,8 +2,8 @@
 # Lab 7 - Retrieval-Augmented Generation (RAG)
 
 ## Author
-- Name: Abdulrhman Ismail
-- Student ID: 231000276
+- Name: Mohamed Atef Anas
+- Student ID: 231001404
 
 ## Project Overview
 

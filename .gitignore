@@ -4,9 +4,11 @@ __pycache__/
 *.pyc
 .env
 .vscode/
+
 db_advanced/
 db_advanced_backup/
 db_simple/
-*.zipMLOps Lab 6.pdf
 
+*.zip
 MLOps Lab 6.pdf
+Lab7_RAG_Brief_Abdulrhman_Ismail.pdf

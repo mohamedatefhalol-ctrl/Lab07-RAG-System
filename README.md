@@ -1,9 +1,17 @@
-
 # Lab 7 - Retrieval-Augmented Generation (RAG)
 
-## Author
-- Name: Mohamed Atef Anas
-- Student ID: 231001404
+## Student Information
+
+- **Name:** Mohamed Atef Anas
+- **Student ID:** 231001404
+- **Course:** MLOps
+- **Assignment:** Lab 7 - RAG System
+
+## Contributor Attribution
+
+- Original implementation: Anonymous Contributor
+- Documentation updates: Mohamed Atef Anas
+- Original contribution history is preserved in Git.
 
 ## Project Overview
 
@@ -24,12 +32,24 @@ RAG retrieves relevant information from a knowledge base and provides it to a la
 
 ## System Pipeline
 
+```text
 User Question
-→ Embedding
-→ Vector Database Search
-→ Context Retrieval
-→ Language Model
-→ Generated Answer
+      |
+      v
+Embedding
+      |
+      v
+Vector Database Search
+      |
+      v
+Context Retrieval
+      |
+      v
+Language Model
+      |
+      v
+Generated Answer
+```
 
 ## Part 1: Simple RAG
 
@@ -48,39 +68,39 @@ The Simple RAG system answers questions using a small knowledge base containing 
 
 ### Test 1: Company Founder
 
-Question: Who founded TechFlow?
+**Question:** Who founded TechFlow?
 
-Answer: Jane Doe.
+**Answer:** Jane Doe.
 
 ![Founder](screenshots/simple_founder.png)
 
 ### Test 2: Coffee Machine Code
 
-Question: What is the office coffee machine code?
+**Question:** What is the office coffee machine code?
 
-Answer: 1234.
+**Answer:** 1234.
 
 ![Coffee Code](screenshots/simple_coffee_code.png)
 
 ### Test 3: CEO's Dog Name
 
-Question: What is the CEO's dog name?
+**Question:** What is the CEO's dog name?
 
-Answer: Sparky.
+**Answer:** Sparky.
 
 ![Dog Name](screenshots/simple_dog_name.png)
 
 ### Test 4: Password Reset
 
-Question: How can I reset my password?
+**Question:** How can I reset my password?
 
-Answer: Contact IT at extension 5555.
+**Answer:** Contact IT at extension 5555.
 
 ![Password Reset](screenshots/simple_password.png)
 
 ### Test 5: Unknown Information
 
-Question: Where is TechFlow located?
+**Question:** Where is TechFlow located?
 
 The system correctly reports that the location is not available in the provided context.
 
@@ -104,7 +124,7 @@ The Advanced RAG system uses the Frankenstein novel by Mary Shelley as its knowl
 
 ### Database Ingestion
 
-The book was processed into 375 unique text chunks and successfully stored in ChromaDB.
+The book was processed into 375 unique text chunks and successfully stored in ChromaDB during the original project testing.
 
 ### Test 1: Victor Frankenstein
 
@@ -124,35 +144,56 @@ The book was processed into 375 unique text chunks and successfully stored in Ch
 
 ### Test 5: Unknown Information
 
-Question: What is Victor Frankenstein's phone number?
+**Question:** What is Victor Frankenstein's phone number?
 
-Answer: The information is not available in the provided context.
+**Answer:** The information is not available in the provided context.
 
 ![Unknown Information](screenshots/advanced_unknown.png)
 
 ## Installation
 
-Create a virtual environment:
+### 1. Clone the Repository
 
-```powershell
+```bash
+git clone https://github.com/mohamedatefhalol-ctrl/Lab07-RAG-System.git
+cd Lab07-RAG-System
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv .venv
 ```
 
-Activate the environment:
+### 3. Activate the Environment
+
+Windows CMD:
+
+```cmd
+.venv\Scripts\activate
+```
+
+Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 4. Install Dependencies
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
 ```
 
-Install Ollama and download the required advanced RAG models:
+### 5. Install Ollama
 
-```powershell
+Download Ollama from:
+
+https://ollama.com/download
+
+### 6. Download the Required Advanced RAG Models
+
+```bash
 ollama pull nomic-embed-text
 ollama pull qwen3.5:4b
 ```
@@ -163,27 +204,29 @@ Ensure Ollama is running before starting the applications.
 
 Create the simple vector database:
 
-```powershell
+```bash
 python src/ingest.py
 ```
 
 Launch the application:
 
-```powershell
+```bash
 python app/main_simple.py
 ```
+
+Open the application using the URL displayed in the terminal.
 
 ## Run Advanced RAG
 
 Create the advanced vector database:
 
-```powershell
+```bash
 python src/ingest_advanced.py
 ```
 
 Launch the application:
 
-```powershell
+```bash
 python app/main_advanced.py
 ```
 
@@ -194,22 +237,26 @@ http://localhost:8001
 ## Project Structure
 
 ```text
-Lab05/
-├── app/
-│   ├── main_simple.py
-│   └── main_advanced.py
-├── src/
-│   ├── ingest.py
-│   ├── ingest_advanced.py
-│   └── inspect_db.py
-├── docs/
-├── screenshots/
-├── requirements.txt
-├── .gitignore
-└── README.md
+Lab07-RAG-System/
+|-- app/
+|   |-- main_simple.py
+|   |-- main_advanced.py
+|-- src/
+|   |-- ingest.py
+|   |-- ingest_advanced.py
+|   |-- inspect_db.py
+|-- docs/
+|   |-- company_policy.txt
+|-- screenshots/
+|-- requirements.txt
+|-- vectordb.py
+|-- .gitignore
+|-- README.md
 ```
 
 ## Results
+
+The following results were documented during the original project testing:
 
 - Simple RAG successfully retrieved company information.
 - Advanced RAG successfully indexed 375 unique text chunks.
